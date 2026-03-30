@@ -47,7 +47,7 @@ export default function ContactSection() {
             <a
               href="mailto:hello@sauravkohli.com"
               className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium rounded-full transition-all duration-200 hover:opacity-80 mb-12"
-              style={{ background: "var(--accent)", color: "var(--bg)" }}
+              style={{ background: "var(--brand)", color: "#fff" }}
             >
               hello@sauravkohli.com
             </a>

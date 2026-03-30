@@ -57,8 +57,8 @@ export default function Navbar() {
             href="#contact"
             className="hidden md:inline-flex items-center px-4 py-2 text-sm font-medium transition-all duration-200 rounded-full"
             style={{
-              background: "var(--accent)",
-              color: "var(--bg)",
+              background: "var(--brand)",
+              color: "#fff",
             }}
           >
             Let&apos;s talk
@@ -109,7 +109,7 @@ export default function Navbar() {
                 href="#contact"
                 onClick={() => setMenuOpen(false)}
                 className="mt-2 inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium rounded-full"
-                style={{ background: "var(--accent)", color: "var(--bg)" }}
+                style={{ background: "var(--brand)", color: "#fff" }}
               >
                 Let&apos;s talk
               </a>

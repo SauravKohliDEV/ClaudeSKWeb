@@ -1,6 +1,8 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import MarqueeStrip from "@/components/MarqueeStrip";
 import AboutSection from "@/components/AboutSection";
+import StatsSection from "@/components/StatsSection";
 import BuildSection from "@/components/BuildSection";
 import StackSection from "@/components/StackSection";
 import ContactSection from "@/components/ContactSection";
@@ -11,7 +13,9 @@ export default function Home() {
     <main>
       <Navbar />
       <HeroSection />
+      <MarqueeStrip />
       <AboutSection />
+      <StatsSection />
       <BuildSection />
       <StackSection />
       <ContactSection />

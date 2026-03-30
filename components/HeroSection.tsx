@@ -13,7 +13,7 @@ const container = {
 
 export default function HeroSection() {
   return (
-    <section className="min-h-screen flex items-center">
+    <section className="min-h-screen flex items-center relative" style={{ background: "var(--gradient-hero)" }}>
       <div className="max-w-5xl mx-auto px-6 pt-24 pb-20 w-full">
         <motion.div variants={container} initial="hidden" animate="show" className="max-w-3xl">
 
@@ -33,7 +33,7 @@ export default function HeroSection() {
           >
             Founder.
             <br />
-            <span style={{ color: "var(--text-secondary)" }}>AI Builder.</span>
+            <span style={{ color: "var(--brand)" }}>AI Builder.</span>
             <br />
             Saurav Kohli.
           </motion.h1>
@@ -53,7 +53,7 @@ export default function HeroSection() {
             <a
               href="#work"
               className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium rounded-full transition-all duration-200 hover:opacity-90"
-              style={{ background: "var(--accent)", color: "var(--bg)" }}
+              style={{ background: "var(--brand)", color: "#fff" }}
             >
               See my work
             </a>
