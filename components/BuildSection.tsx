@@ -5,156 +5,119 @@ import { useRef } from "react";
 
 const projects = [
   {
-    id: "01",
     title: "Project Alpha",
     category: "AI / SaaS",
-    description:
-      "An AI-powered platform that [placeholder]. Built from scratch, scaled to [X] users in [Y] weeks.",
-    tags: ["AI", "SaaS", "Automation"],
+    description: "An AI-powered platform built from scratch. Solving [placeholder problem] with a novel approach.",
+    tags: ["AI", "SaaS"],
     status: "Live",
-    statusColor: "#00ff88",
+    statusColor: "#22c55e",
     year: "2025",
+    href: "#",
   },
   {
-    id: "02",
     title: "Project Beta",
-    category: "Product / Tool",
-    description:
-      "A developer tool that solves [placeholder problem]. Reduces [X] time by [Y%]. Used by teams at [Z].",
-    tags: ["Developer Tools", "Productivity", "API"],
+    category: "Developer Tool",
+    description: "A tool that reduces [X] time by [Y%]. Used by teams who care about developer experience.",
+    tags: ["Dev Tools", "API"],
     status: "Live",
-    statusColor: "#00ff88",
+    statusColor: "#22c55e",
     year: "2024",
+    href: "#",
   },
   {
-    id: "03",
     title: "Project Gamma",
     category: "AI Research",
-    description:
-      "Exploring [placeholder area] with AI. A research-driven project pushing the boundaries of [topic].",
-    tags: ["Research", "AI", "Experimental"],
-    status: "Building",
-    statusColor: "#00f5ff",
+    description: "Pushing the boundaries of what AI can do in [placeholder domain]. Research-driven, product-minded.",
+    tags: ["Research", "AI"],
+    status: "In Progress",
+    statusColor: "#f59e0b",
     year: "2026",
+    href: "#",
   },
   {
-    id: "04",
     title: "Project Delta",
     category: "Startup",
-    description:
-      "Venture into [market]. Building [product] to disrupt [industry] using a novel approach to [problem].",
-    tags: ["Startup", "B2B", "Market"],
+    description: "Disrupting [market] with a new approach to [problem]. Currently in stealth.",
+    tags: ["B2B", "Startup"],
     status: "Stealth",
-    statusColor: "#7c3aed",
+    statusColor: "#a3a3a3",
     year: "2026",
+    href: "#",
   },
 ];
 
 export default function BuildSection() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="build" className="relative py-32" ref={ref}>
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          className="mb-16"
-        >
-          <div className="flex items-center gap-3 mb-6">
-            <span className="font-mono text-xs tracking-[0.3em] text-[#00f5ff] uppercase">
-              02 / What I Build
+    <section id="work" ref={ref} className="py-28">
+      <div className="max-w-5xl mx-auto px-6">
+        <div className="divider mb-16" />
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="text-xs font-medium tracking-widest uppercase" style={{ color: "var(--text-muted)" }}>
+              Work
             </span>
-            <div className="flex-1 h-px bg-gradient-to-r from-[#00f5ff]/30 to-transparent" />
-          </div>
-          <h2 className="text-4xl sm:text-5xl font-bold text-slate-100">
-            Products that{" "}
-            <span className="shimmer-text">actually matter</span>
-          </h2>
-        </motion.div>
+          </motion.div>
+          <motion.h2
+            initial={{ opacity: 0, y: 16 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.05 }}
+            className="text-2xl font-semibold"
+            style={{ color: "var(--text-primary)" }}
+          >
+            Selected projects
+          </motion.h2>
+        </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Project list */}
+        <div className="space-y-4">
           {projects.map((project, i) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7, delay: i * 0.12, ease: [0.16, 1, 0.3, 1] }}
-              className="glass-card p-8 group cursor-pointer relative overflow-hidden"
+            <motion.a
+              key={project.title}
+              href={project.href}
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="group card block p-6 rounded-2xl"
             >
-              {/* Corner ID */}
-              <div className="absolute top-6 right-6 font-mono text-4xl font-bold text-[#00f5ff]/5 select-none">
-                {project.id}
-              </div>
-
-              {/* Top row */}
-              <div className="flex items-center justify-between mb-4">
-                <span className="font-mono text-xs tracking-widest text-slate-500 uppercase">
-                  {project.category}
-                </span>
-                <div className="flex items-center gap-2">
-                  <span
-                    className="w-1.5 h-1.5 rounded-full animate-pulse"
-                    style={{ backgroundColor: project.statusColor }}
-                  />
-                  <span
-                    className="font-mono text-xs tracking-widest uppercase"
-                    style={{ color: project.statusColor }}
-                  >
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-3 mb-2 flex-wrap">
+                    <span className="text-xs uppercase tracking-widest" style={{ color: "var(--text-muted)" }}>
+                      {project.category}
+                    </span>
+                    <span className="text-xs" style={{ color: "var(--text-muted)" }}>·</span>
+                    <span className="text-xs" style={{ color: "var(--text-muted)" }}>{project.year}</span>
+                  </div>
+                  <h3 className="text-base font-semibold mb-2 group-hover:opacity-70 transition-opacity" style={{ color: "var(--text-primary)" }}>
+                    {project.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                    {project.description}
+                  </p>
+                  <div className="flex flex-wrap gap-2 mt-4">
+                    {project.tags.map((tag) => (
+                      <span key={tag} className="tag rounded-full">{tag}</span>
+                    ))}
+                  </div>
+                </div>
+                <div className="flex-shrink-0 flex items-center gap-1.5 pt-1">
+                  <span className="dot-status" style={{ background: project.statusColor }} />
+                  <span className="text-xs whitespace-nowrap" style={{ color: "var(--text-muted)" }}>
                     {project.status}
                   </span>
                 </div>
               </div>
-
-              {/* Title */}
-              <h3 className="text-2xl font-bold text-slate-100 mb-3 group-hover:text-[#00f5ff] transition-colors duration-300">
-                {project.title}
-              </h3>
-
-              {/* Description */}
-              <p className="text-slate-500 text-sm leading-relaxed mb-6">
-                {project.description}
-              </p>
-
-              {/* Tags */}
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="px-3 py-1 border border-[#00f5ff]/15 text-[#00f5ff]/60 text-xs font-mono tracking-wide"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              {/* Year */}
-              <div className="absolute bottom-6 right-6 font-mono text-xs text-slate-600">
-                {project.year}
-              </div>
-
-              {/* Hover line */}
-              <div className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-[#00f5ff] to-[#0066ff] group-hover:w-full transition-all duration-500" />
-            </motion.div>
+            </motion.a>
           ))}
         </div>
-
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.8 }}
-          className="mt-12 text-center"
-        >
-          <p className="text-slate-600 text-sm font-mono">
-            More projects coming. Always building.{" "}
-            <span className="text-[#00f5ff] animate-pulse">_</span>
-          </p>
-        </motion.div>
       </div>
     </section>
   );
